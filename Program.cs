@@ -1,102 +1,127 @@
 ﻿using System;
 using System.Globalization;
 using System.Reflection;
-using System.Text;
 public class Program
 {
     public static void Main()
     {
-        
-        Console.OutputEncoding = Encoding.UTF8;
+        const string MsgMenu = "MENU\n1.Excavar \n2.Mapa \n3.Salir";
+        const string MsgInput = "Introduce una opcion : ";
+        const string MsgError = "Formato incorrecto";
+        const string MsgExit = "Saliendo..";
+        const string MsgInputRow = "Introdueix la fila (1-10): ";
+        const string MsgInputColumn = "Introdueix la columna(1 - 10)";
+        const string Excavation = "Realitzant excavació en les coordenades ({0},{1})";
+        const string ShowAttempts = "Tienes {0} intentos";
+        const string MsgKo = "No hi ha res aquí :(!";
+        const string MsgOk = "Has encontrado un tesoro";
+        const string MsgNoAttemps = "Te has quedado sin intentos";
+        const string ShowTreasure = "Has encontrado {0} tesoros";
 
+        var random = new Random();
+        char grass = '0';
+        char treasure = '*';
+        char[] mapObjects = { '*', '0' };
+        int count = 0;
 
-        const string MsgMapU = "Tropas";
-        const string MsgMapB = "Mapa";
-        const string MsgRegions = "Region";
+        char[,] map = new char[10, 10];
+        int attempts = 3;
+        bool validateInput = true;
+        bool flag = true;
+        int op = 0;
+        int row;
+        int column;
 
-        string[] mapUnidimensional = new string[10];
-        string[,] mapBidimensional = new string[5,5];
-        string[][] regions = { 
-        new string[4],
-        new string[2],
-        new string[3],
-        };
-        Console.WriteLine(MsgMapU);
-        for (int i = 0; i < mapUnidimensional.Length; i++)
+        for (int i = 0; i < map.GetLength(0); i++)
         {
-            if (i % 2 == 0)
+            for (int j = 0; j < map.GetLength(1); j++)
             {
-                mapUnidimensional[i] = "🛡️";
+                map[i, j] = mapObjects[random.Next(2)];
+            }
+        }
+
+
+        while (flag)
+        {
+            if (attempts == 0)
+            {
+                Console.WriteLine(MsgNoAttemps);
+                Console.WriteLine(ShowTreasure, count);
+                flag = false;
             }
             else
             {
-                mapUnidimensional[i] = "⚔️";
-            }
-        }
-        for (int i = 0; i < mapUnidimensional.Length; i++)
-        {
-            Console.Write(mapUnidimensional[i]);
-        }
-        Console.WriteLine("");
-        Console.WriteLine(MsgMapB);
-        for (int i = 0; i < mapBidimensional.GetLength(0); i++)
-        {
-            for (int j = 0; j < mapBidimensional.GetLength(0); j++)
-            {
-                if (i % 2 == 0 && j % 2 == 0)
+                Console.WriteLine(MsgMenu);
+                validateInput = Int32.TryParse(Console.ReadLine(), out op);
+                if (validateInput)
                 {
-                    mapBidimensional[i, j] = "🗼";
-                }
-                else if (i % 2 == 1 && j % 2 == 1)
-                {
-                    mapBidimensional[i, j] = "🕳️";
+
+
+                    
+                    switch (op)
+                    {
+                        case 1:
+                            try
+                            {
+                                Console.WriteLine(ShowAttempts, attempts);
+                                Console.WriteLine(MsgInputRow);
+                                row = Int32.Parse(Console.ReadLine());
+                                Console.WriteLine(MsgInputColumn);
+                                column = Int32.Parse(Console.ReadLine());
+                                Console.WriteLine(Excavation, row, column);
+
+                                if (map[column - 1, row - 1] == grass)
+                                {
+                                    Console.WriteLine(MsgKo);
+                                    attempts--;
+                                }
+                                else
+                                {
+                                    Console.WriteLine(MsgOk);
+                                    count++;
+                                    attempts--;
+
+                                }
+
+
+                            }
+                            catch (FormatException ex)
+                            {
+                                Console.WriteLine(ex.Message);
+                            }
+
+                            break;
+
+                        case 2:
+                            Console.WriteLine(ShowAttempts, attempts);
+                            for (int i = 0; i < map.GetLength(0); i++)
+                            {
+                                for (int j = 0; j < map.GetLength(1); j++)
+                                {
+                                    Console.Write(map[i, j]);
+                                }
+                                Console.WriteLine("");
+                            }
+                            attempts--;
+
+                            break;
+
+                        case 3:
+
+                            Console.WriteLine(MsgExit);
+                            flag = false;
+                            break;
+                    }
                 }
                 else
-                {
-                    mapBidimensional[i, j] = "🌿";
-                }
-            }
-        }
-
-        for (int i = 0; i < mapBidimensional.GetLength(0); i++)
-        {
-            for (int j = 0; j < mapBidimensional.GetLength(1); j++)
-            {
-                Console.Write(mapBidimensional[i, j]);
-            }
-            Console.WriteLine("");
-        }
-        Console.WriteLine(MsgRegions);
-        for (int i = 0; i < regions.Length; i++)
-        {
-            for (int j = 0; j < regions[i].Length; j++)
-            {
-                if (i % 2 == 0 && j % 2 == 0)
-                {
-                    regions[i][j] = "💎";
-                }
-                else if (i % 2 == 1 && j % 2 == 1)
-                {
-                    regions[i][j] = "➖";
-                }
-                else
-                {
-                    regions[i][j] = " ";
+                 {
+                    Console.WriteLine(MsgError); 
                 }
 
-            }
-        }
 
-        for (int i = 0; i < regions.Length; i++)
-        {
-            for (int j = 0; j < regions[i].Length; j++)
-            {
-                Console.Write(regions[i][j]);
 
             }
-            Console.WriteLine("");
-        }
-
+        }    
 
     }
 }
