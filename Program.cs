@@ -6,36 +6,51 @@ public class Program
     public static void Main()
     {
         const int MatchMax = 5;
-        const string Into = "Player\t\tMatch1\tMatch2\tMatch3\tMatch4\tMatch5";        
-        const string Line = "-----------------------------------------------------";
+        const string ShowPlayer = "{0}: ";        
+        const string ShowAvg = " ----> Average:{0}";
+        const string MsgGlobal = "Total global de punts del torneig: {0}";
 
-        string[] player = { "ShadowWolf", "PixelNinja", "CyberMage", "DragonSlayer" };
-        int[,] kills = new int[player.Length,MatchMax];
+        string[] player = { "LunaBlade", "IronFist", "ShadowNova", "PixelMage" };
+
+        int[][] score = new int [][]{
+            new int[3],
+            new int[5],
+            new int[2],
+            new int[4]
+        };
         int count = 0;
+        int globalResult = 0;
+        float average = 0;
 
         var random = new Random();
         int numGenerate;
 
-        for (int i = 0; i < kills.GetLength(0); i++)
+        for (int i = 0; i < score.Length; i++)
         {
-            for(int j = 0; j<kills.GetLength(1);j++)
+            for(int j = 0; j< score[i].Length;j++)
             {
-                numGenerate = random.Next(0, 10);
-                kills[i, j] = numGenerate;
+                numGenerate = random.Next(0, 100);
+                score[i][j] = numGenerate;
             }
         }
-        Console.WriteLine(Into);
-        Console.WriteLine(Line);
-        for (int i = 0; i < kills.GetLength(0); i++)
+
+        for (int i = 0; i < score.Length; i++)
         {
-            Console.Write(player[i]);
-            for (int j = 0; j < kills.GetLength(1); j++)
+            average = 0;
+            Console.WriteLine(ShowPlayer, player[i]);
+            count = 0;
+            for (int j = 0; j < score[i].Length; j++)
             {
-                Console.Write(" \t{0}", kills[i,j]);
+                Console.Write(" {0}",score[i][j]);
+                average = average + score[i][j];
+                count++;
             }
-            Console.WriteLine("");
+            globalResult = globalResult + (int)average;
+            average = average / count;
+            
+            Console.WriteLine(ShowAvg, average);
         }
-        Console.WriteLine(Line);
+        Console.WriteLine(MsgGlobal, globalResult);
 
     }
 }
