@@ -5,123 +5,37 @@ public class Program
 {
     public static void Main()
     {
-        const string MsgMenu = "MENU\n1.Excavar \n2.Mapa \n3.Salir";
-        const string MsgInput = "Introduce una opcion : ";
-        const string MsgError = "Formato incorrecto";
-        const string MsgExit = "Saliendo..";
-        const string MsgInputRow = "Introdueix la fila (1-10): ";
-        const string MsgInputColumn = "Introdueix la columna(1 - 10)";
-        const string Excavation = "Realitzant excavació en les coordenades ({0},{1})";
-        const string ShowAttempts = "Tienes {0} intentos";
-        const string MsgKo = "No hi ha res aquí :(!";
-        const string MsgOk = "Has encontrado un tesoro";
-        const string MsgNoAttemps = "Te has quedado sin intentos";
-        const string ShowTreasure = "Has encontrado {0} tesoros";
+        const int MatchMax = 5;
+        const string Into = "Player\t\tMatch1\tMatch2\tMatch3\tMatch4\tMatch5";        
+        const string Line = "-----------------------------------------------------";
 
-        var random = new Random();
-        char grass = '0';
-        char treasure = '*';
-        char[] mapObjects = { '*', '0' };
+        string[] player = { "ShadowWolf", "PixelNinja", "CyberMage", "DragonSlayer" };
+        int[,] kills = new int[player.Length,MatchMax];
         int count = 0;
 
-        char[,] map = new char[10, 10];
-        int attempts = 3;
-        bool validateInput = true;
-        bool flag = true;
-        int op = 0;
-        int row;
-        int column;
+        var random = new Random();
+        int numGenerate;
 
-        for (int i = 0; i < map.GetLength(0); i++)
+        for (int i = 0; i < kills.GetLength(0); i++)
         {
-            for (int j = 0; j < map.GetLength(1); j++)
+            for(int j = 0; j<kills.GetLength(1);j++)
             {
-                map[i, j] = mapObjects[random.Next(2)];
+                numGenerate = random.Next(0, 10);
+                kills[i, j] = numGenerate;
             }
         }
-
-
-        while (flag)
+        Console.WriteLine(Into);
+        Console.WriteLine(Line);
+        for (int i = 0; i < kills.GetLength(0); i++)
         {
-            if (attempts == 0)
+            Console.Write(player[i]);
+            for (int j = 0; j < kills.GetLength(1); j++)
             {
-                Console.WriteLine(MsgNoAttemps);
-                Console.WriteLine(ShowTreasure, count);
-                flag = false;
+                Console.Write(" \t{0}", kills[i,j]);
             }
-            else
-            {
-                Console.WriteLine(MsgMenu);
-                validateInput = Int32.TryParse(Console.ReadLine(), out op);
-                if (validateInput)
-                {
-
-
-                    
-                    switch (op)
-                    {
-                        case 1:
-                            try
-                            {
-                                Console.WriteLine(ShowAttempts, attempts);
-                                Console.WriteLine(MsgInputRow);
-                                row = Int32.Parse(Console.ReadLine());
-                                Console.WriteLine(MsgInputColumn);
-                                column = Int32.Parse(Console.ReadLine());
-                                Console.WriteLine(Excavation, row, column);
-
-                                if (map[column - 1, row - 1] == grass)
-                                {
-                                    Console.WriteLine(MsgKo);
-                                    attempts--;
-                                }
-                                else
-                                {
-                                    Console.WriteLine(MsgOk);
-                                    count++;
-                                    attempts--;
-
-                                }
-
-
-                            }
-                            catch (FormatException ex)
-                            {
-                                Console.WriteLine(ex.Message);
-                            }
-
-                            break;
-
-                        case 2:
-                            Console.WriteLine(ShowAttempts, attempts);
-                            for (int i = 0; i < map.GetLength(0); i++)
-                            {
-                                for (int j = 0; j < map.GetLength(1); j++)
-                                {
-                                    Console.Write(map[i, j]);
-                                }
-                                Console.WriteLine("");
-                            }
-                            attempts--;
-
-                            break;
-
-                        case 3:
-
-                            Console.WriteLine(MsgExit);
-                            flag = false;
-                            break;
-                    }
-                }
-                else
-                 {
-                    Console.WriteLine(MsgError); 
-                }
-
-
-
-            }
-        }    
+            Console.WriteLine("");
+        }
+        Console.WriteLine(Line);
 
     }
 }
