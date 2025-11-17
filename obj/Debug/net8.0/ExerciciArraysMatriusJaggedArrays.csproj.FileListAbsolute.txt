@@ -1,0 +1,15 @@
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\bin\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.exe
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\bin\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.deps.json
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\bin\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.runtimeconfig.json
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\bin\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.dll
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\bin\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.pdb
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\obj\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\obj\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.AssemblyInfoInputs.cache
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\obj\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.AssemblyInfo.cs
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\obj\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.csproj.CoreCompileInputs.cache
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\obj\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.sourcelink.json
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\obj\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.dll
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\obj\Debug\net8.0\refint\ExerciciArraysMatriusJaggedArrays.dll
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\obj\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.pdb
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\obj\Debug\net8.0\ExerciciArraysMatriusJaggedArrays.genruntimeconfig.cache
+C:\Users\isard\Documents\Programacion\ExerciciArraysMatriusJaggedArrays\obj\Debug\net8.0\ref\ExerciciArraysMatriusJaggedArrays.dll

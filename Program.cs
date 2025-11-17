@@ -9,13 +9,13 @@ public class Program
         const string MsgReleaseOp = "Which Pokémon do you want to release? Enter the index :";
         const string Msgliberated = "You released {0}";
         const string MsgValidate = "The index {0} is empty.There's no Pokémon in that slot to release.";
+        const string Emtpy = "Empty";
 
         int option = 0;
         int optionRelease;
         string[] listPokemon = { "Pikachu", "Charmander", "Squirtle", "Bulbasaur", "Eevee", "Jigglypuff", "Meowth", "Psyduck", "Snorlax", "Gengar", "Machop", "Magikarp", "Vulpix", "Onix", "Abra" };
-        bool flag = true;
 
-        while (flag)
+        do
         {
             Console.WriteLine(MsgMenu);
             option = Convert.ToInt32(Console.ReadLine());
@@ -24,31 +24,30 @@ public class Program
                 case 1:
                     for (int i = 1; i <= listPokemon.Length; i++)
                     {
-                        Console.WriteLine($"{i}. {listPokemon[i-1]}"); 
+                        Console.WriteLine($"{i}. {listPokemon[i - 1]}");
 
                     }
                     Console.WriteLine(MsgReleaseOp);
                     optionRelease = Convert.ToInt32(Console.ReadLine());
-                    if (optionRelease > 0 && optionRelease <= listPokemon.Length )
+                    if (optionRelease > 0 && optionRelease <= listPokemon.Length)
                     {
-                        if (listPokemon[optionRelease - 1] == "Empty")
+                        if (listPokemon[optionRelease - 1] == Emtpy)
                         {
                             Console.WriteLine(MsgValidate, optionRelease);
                         }
                         else
-                        { 
-                        Console.WriteLine(Msgliberated, listPokemon[optionRelease - 1]);
-                        listPokemon[optionRelease-1] = "Empty";
+                        {
+                            Console.WriteLine(Msgliberated, listPokemon[optionRelease - 1]);
+                            listPokemon[optionRelease - 1] = Emtpy;
                         }
                     }
 
                     break;
                 case 0:
                     Console.WriteLine(MsgExit);
-                    flag = false;
                     break;
             }
-        }
+        } while (option != 0);
 
     }
 }
